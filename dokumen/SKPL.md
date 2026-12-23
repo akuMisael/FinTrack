@@ -87,7 +87,6 @@ Fitur AI Budget Recommendation dan E-Toll Card Shop termasuk dalam rencana penge
 
 ### 1.4 Referensi
 
-TODO: Lengkapi referensi dokumen, standar, dan sumber yang digunakan dalam penyusunan SKPL.
 Dokumen dan sumber yang digunakan sebagai acuan dalam penyusunan SKPL FinTrack adalah sebagai berikut:
 
 1. **Dokumen Deskripsi Perancangan Perangkat Lunak (DPPL) FinTrack**, sebagai acuan rancangan teknis sistem, arsitektur perangkat lunak, modul, antarmuka, dan database.
@@ -307,7 +306,6 @@ Aplikasi dijalankan melalui perangkat yang dapat mengakses browser dan menjalank
 
 Pada tahap pengembangan, aplikasi diakses secara lokal melalui browser dan berkomunikasi dengan application server serta database melalui lingkungan lokal.
 
-TODO: Lengkapi alamat dan konfigurasi koneksi aplikasi jika diperlukan.
 Pada tahap pengembangan, FinTrack dijalankan secara lokal menggunakan Apache Tomcat dan diakses melalui browser Google Chrome.
 
 Komunikasi antara komponen aplikasi menggunakan mekanisme berikut:
