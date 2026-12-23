@@ -122,6 +122,7 @@ flowchart TD
 # 3. Perancangan Modul
 
 Diagram Modul
+```mermaid
 flowchart TD
     U[User]
 
@@ -151,12 +152,14 @@ flowchart TD
 
     DAO --> JDBC[JDBC]
     JDBC --> DB[(MySQL Database)]
+```
 
 ## 3.1 Modul Autentikasi
 
 Modul autentikasi bertanggung jawab dalam proses registrasi, login, dan logout pengguna.
 
 Activity Diagram
+```mermaid
 flowchart TD
     A([Mulai]) --> B[Masukkan username/email dan password]
     B --> C[Validasi input]
@@ -174,6 +177,7 @@ flowchart TD
     K --> L[Simpan user pada session]
     L --> M[Redirect ke halaman aplikasi]
     M --> N([Selesai])
+```
 
 **Fungsi utama:**
 - Mendaftarkan akun pengguna.
@@ -218,6 +222,7 @@ Data dashboard diperoleh dari transaksi dan dompet yang dimiliki pengguna. Dashb
 Modul transaksi digunakan untuk mencatat dan mengelola pemasukan serta pengeluaran pengguna.
 
 Activity Diagram
+```mermaid
 flowchart TD
     A([Mulai]) --> B[User membuka halaman Transactions]
     B --> C[Pilih Add Transaction]
@@ -233,6 +238,7 @@ flowchart TD
     J --> L[Tampilkan transaksi]
     K --> L
     L --> M([Selesai])
+```
 
 **Data transaksi:**
 
@@ -302,6 +308,7 @@ Kategori pribadi hanya dapat dilihat dan dikelola oleh pemiliknya. Apabila kateg
 Modul Budget Management digunakan untuk mengatur batas anggaran pengeluaran berdasarkan kategori dan periode bulanan.
 
 Activity Diagram
+```mermaid
 flowchart TD
     A([Mulai]) --> B[User membuka Budget]
     B --> C[Pilih kategori dan periode]
@@ -317,6 +324,7 @@ flowchart TD
     J -- Ya --> L[Buat Budget Warning Notification]
     L --> K
     K --> M([Selesai])
+```
 
 **Operasi modul:**
 - Membuat anggaran.
