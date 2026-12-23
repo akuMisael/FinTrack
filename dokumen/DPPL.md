@@ -814,8 +814,8 @@ Status pesanan yang direncanakan adalah Menunggu Pembayaran, Diproses, Dikirim, 
 | 1 | ERD | ERD terbaru dimasukkan pada Bagian 5.3 |
 | 2 | Struktur tabel | Struktur 20 tabel dirinci pada Bagian 5.4 berdasarkan definisi SQL yang didokumentasikan.|
 | 3 | Relasi database | Foreign key dan aturan penghapusan dijelaskan pada Bagian 5.5. |
-| 4 | Diagram modul | TODO: Disesuaikan dengan struktur kode |
-| 5 | Diagram aktivitas | TODO: Ditambahkan jika diperlukan |
+| 4 | Diagram modul | Ada pada bagian 3|
+| 5 | Diagram aktivitas | Ditambahkan pada bagian 3.1, 3.3, 3.6 |
 | 6 | Dokumentasi pengujian | TODO: Melengkapi hasil pengujian aktual |
 
 ## 9.2 Referensi Dokumen
