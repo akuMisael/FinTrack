@@ -121,9 +121,59 @@ flowchart TD
 
 # 3. Perancangan Modul
 
+Diagram Modul
+flowchart TD
+    U[User]
+
+    U --> AUTH[Modul Autentikasi]
+    U --> DASH[Modul Dashboard]
+    U --> TRX[Modul Transaksi]
+    U --> WAL[Modul Dompet]
+    U --> CAT[Modul Kategori]
+    U --> BUD[Modul Budget]
+    U --> REP[Modul Laporan & Ekspor]
+    U --> PROF[Modul Profil]
+    U --> NOTIF[Modul Notifikasi]
+
+    AUTH --> JSP[JSP / Web Interface]
+    DASH --> JSP
+    TRX --> JSP
+    WAL --> JSP
+    CAT --> JSP
+    BUD --> JSP
+    REP --> JSP
+    PROF --> JSP
+    NOTIF --> JSP
+
+    JSP --> SERV[Java Servlet]
+
+    SERV --> DAO[Data Access Object / DAO]
+
+    DAO --> JDBC[JDBC]
+    JDBC --> DB[(MySQL Database)]
+
 ## 3.1 Modul Autentikasi
 
 Modul autentikasi bertanggung jawab dalam proses registrasi, login, dan logout pengguna.
+
+Activity Diagram
+flowchart TD
+    A([Mulai]) --> B[Masukkan username/email dan password]
+    B --> C[Validasi input]
+    C --> D{Data valid?}
+    D -- Tidak --> E[Tampilkan pesan kesalahan]
+    E --> B
+    D -- Ya --> F[Ambil data user dari database]
+    F --> G{User ditemukan?}
+    G -- Tidak --> H[Tampilkan login gagal]
+    H --> B
+    G -- Ya --> I[Verifikasi password dengan BCrypt]
+    I --> J{Password sesuai?}
+    J -- Tidak --> H
+    J -- Ya --> K[Buat HttpSession]
+    K --> L[Simpan user pada session]
+    L --> M[Redirect ke halaman aplikasi]
+    M --> N([Selesai])
 
 **Fungsi utama:**
 - Mendaftarkan akun pengguna.
@@ -166,6 +216,23 @@ Data dashboard diperoleh dari transaksi dan dompet yang dimiliki pengguna. Dashb
 ## 3.3 Modul Transaksi
 
 Modul transaksi digunakan untuk mencatat dan mengelola pemasukan serta pengeluaran pengguna.
+
+Activity Diagram
+flowchart TD
+    A([Mulai]) --> B[User membuka halaman Transactions]
+    B --> C[Pilih Add Transaction]
+    C --> D[Masukkan data transaksi]
+    D --> E[Validasi data]
+    E --> F{Data valid?}
+    F -- Tidak --> G[Tampilkan pesan kesalahan]
+    G --> D
+    F -- Ya --> H[Simpan transaksi ke database]
+    H --> I{Jenis transaksi}
+    I -- Income --> J[Tambah saldo wallet]
+    I -- Expense --> K[Kurangi saldo wallet]
+    J --> L[Tampilkan transaksi]
+    K --> L
+    L --> M([Selesai])
 
 **Data transaksi:**
 
@@ -233,6 +300,23 @@ Kategori pribadi hanya dapat dilihat dan dikelola oleh pemiliknya. Apabila kateg
 ## 3.6 Modul Budget Management
 
 Modul Budget Management digunakan untuk mengatur batas anggaran pengeluaran berdasarkan kategori dan periode bulanan.
+
+Activity Diagram
+flowchart TD
+    A([Mulai]) --> B[User membuka Budget]
+    B --> C[Pilih kategori dan periode]
+    C --> D[Masukkan nominal budget dan threshold]
+    D --> E[Validasi data]
+    E --> F{Budget duplikat?}
+    F -- Ya --> G[Tampilkan pesan kesalahan]
+    G --> C
+    F -- Tidak --> H[Simpan budget]
+    H --> I[Hitung penggunaan budget]
+    I --> J{Mencapai threshold?}
+    J -- Tidak --> K[Tampilkan budget]
+    J -- Ya --> L[Buat Budget Warning Notification]
+    L --> K
+    K --> M([Selesai])
 
 **Operasi modul:**
 - Membuat anggaran.
