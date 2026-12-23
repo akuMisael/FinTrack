@@ -88,6 +88,17 @@ Fitur AI Budget Recommendation dan E-Toll Card Shop termasuk dalam rencana penge
 ### 1.4 Referensi
 
 TODO: Lengkapi referensi dokumen, standar, dan sumber yang digunakan dalam penyusunan SKPL.
+Dokumen dan sumber yang digunakan sebagai acuan dalam penyusunan SKPL FinTrack adalah sebagai berikut:
+
+1. **Dokumen Deskripsi Perancangan Perangkat Lunak (DPPL) FinTrack**, sebagai acuan rancangan teknis sistem, arsitektur perangkat lunak, modul, antarmuka, dan database.
+2. **Dokumentasi kode sumber aplikasi FinTrack**, sebagai acuan implementasi fitur, struktur kelas, Servlet, DAO, model, dan alur pemrosesan aplikasi.
+3. **Struktur database MySQL FinTrack**, sebagai acuan entitas, atribut, primary key, foreign key, constraint, dan relasi antartabel.
+4. **Konfigurasi proyek pada `pom.xml`**, sebagai acuan library dan dependensi yang digunakan dalam aplikasi.
+5. **Dokumentasi rancangan antarmuka FinTrack pada Figma**, sebagai acuan rancangan visual dan struktur antarmuka pengguna.
+6. **Dokumentasi Apache Tomcat**, sebagai acuan lingkungan application server aplikasi web Java.
+7. **Dokumentasi MySQL**, sebagai acuan penggunaan sistem manajemen basis data.
+8. **Dokumentasi Java Servlet dan JavaServer Pages (JSP)**, sebagai acuan implementasi aplikasi web.
+9. **Dokumentasi Bootstrap 5.3.0**, sebagai acuan komponen dan tata letak antarmuka.
 
 ## 2. Deskripsi Umum
 
@@ -297,6 +308,27 @@ Aplikasi dijalankan melalui perangkat yang dapat mengakses browser dan menjalank
 Pada tahap pengembangan, aplikasi diakses secara lokal melalui browser dan berkomunikasi dengan application server serta database melalui lingkungan lokal.
 
 TODO: Lengkapi alamat dan konfigurasi koneksi aplikasi jika diperlukan.
+Pada tahap pengembangan, FinTrack dijalankan secara lokal menggunakan Apache Tomcat dan diakses melalui browser Google Chrome.
+
+Komunikasi antara komponen aplikasi menggunakan mekanisme berikut:
+
+| Komponen | Konfigurasi |
+|---|---|
+| Client | Google Chrome |
+| Application Server | Apache Tomcat 8.5.96 |
+| Protokol aplikasi | HTTP |
+| Database Server | MySQL |
+| Host Database | `localhost` |
+| Port Database | `3306` |
+| Nama Database | `fintrack_db` |
+| Database Access | JDBC |
+| JDBC Driver | MySQL Connector/J |
+| Driver Class | `com.mysql.cj.jdbc.Driver` |
+
+Aplikasi terhubung ke database menggunakan JDBC dengan format koneksi:
+jdbc:mysql://localhost:3306/fintrack_db
+
+Koneksi database dikelola melalui kelas JDBC, yang menggunakan DriverManager untuk membuat koneksi ke MySQL. Konfigurasi tersebut digunakan untuk lingkungan pengembangan lokal dan dapat disesuaikan apabila aplikasi dipindahkan ke lingkungan deployment yang berbeda.
 
 ## 5. Kebutuhan Nonfungsional
 
@@ -460,11 +492,12 @@ Pengujian aplikasi dilakukan secara manual dengan menggunakan skenario data vali
 
 | ID Test Case | Fitur | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan | Hasil Aktual | Status |
 |---|---|---|---|---|---|---|
-| TC-001 | Login | TODO | TODO | TODO | TODO | TODO |
-| TC-002 | Registrasi | TODO | TODO | TODO | TODO | TODO |
-| TC-003 | Transaksi | TODO | TODO | TODO | TODO | TODO |
-| TC-004 | Dompet | TODO | TODO | TODO | TODO | TODO |
-| TC-005 | Budget | TODO | TODO | TODO | TODO | TODO |
+| TC-001 | Login | Melakukan login menggunakan username/email dan password yang valid | Username atau email terdaftar dan password yang benar | Sistem menerima kredensial, membuat session pengguna, dan mengarahkan pengguna ke halaman aplikasi | TODO | TODO |
+| TC-002 | Registrasi | Mendaftarkan akun baru menggunakan data yang valid | Username dan email yang belum terdaftar, password dan confirm password sesuai | Sistem membuat akun baru dan menampilkan informasi bahwa registrasi berhasil | TODO | TODO |
+| TC-003 | Transaksi | Menambahkan transaksi pemasukan atau pengeluaran | Nama transaksi, nominal, tanggal, kategori, dompet, tipe transaksi, dan catatan | Transaksi tersimpan dan saldo dompet diperbarui sesuai jenis transaksi | TODO | TODO |
+| TC-004 | Dompet | Menambahkan dan mengubah data dompet | Nama dompet, jenis dompet, provider/nomor akun, dan saldo awal | Data dompet tersimpan dan ditampilkan pada daftar dompet | TODO | TODO |
+| TC-005 | Budget | Membuat budget berdasarkan kategori dan periode bulanan | Kategori, nominal budget, periode, dan warning threshold | Budget tersimpan dan sistem dapat menghitung penggunaan budget serta memberikan peringatan ketika threshold tercapai | TODO | TODO |
+
 
 ### 7.2 Fitur yang Belum Diimplementasikan
 
