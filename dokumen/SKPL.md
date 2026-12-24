@@ -490,11 +490,22 @@ Pengujian aplikasi dilakukan secara manual dengan menggunakan skenario data vali
 
 | ID Test Case | Fitur | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan | Hasil Aktual | Status |
 |---|---|---|---|---|---|---|
-| TC-001 | Login | Melakukan login menggunakan username/email dan password yang valid | Username atau email terdaftar dan password yang benar | Sistem menerima kredensial, membuat session pengguna, dan mengarahkan pengguna ke halaman aplikasi | TODO | TODO |
-| TC-002 | Registrasi | Mendaftarkan akun baru menggunakan data yang valid | Username dan email yang belum terdaftar, password dan confirm password sesuai | Sistem membuat akun baru dan menampilkan informasi bahwa registrasi berhasil | TODO | TODO |
-| TC-003 | Transaksi | Menambahkan transaksi pemasukan atau pengeluaran | Nama transaksi, nominal, tanggal, kategori, dompet, tipe transaksi, dan catatan | Transaksi tersimpan dan saldo dompet diperbarui sesuai jenis transaksi | TODO | TODO |
-| TC-004 | Dompet | Menambahkan dan mengubah data dompet | Nama dompet, jenis dompet, provider/nomor akun, dan saldo awal | Data dompet tersimpan dan ditampilkan pada daftar dompet | TODO | TODO |
-| TC-005 | Budget | Membuat budget berdasarkan kategori dan periode bulanan | Kategori, nominal budget, periode, dan warning threshold | Budget tersimpan dan sistem dapat menghitung penggunaan budget serta memberikan peringatan ketika threshold tercapai | TODO | TODO |
+| TC-001 | Registrasi | Melakukan registrasi dengan data baru | Data akun baru | Akun berhasil dibuat | Registrasi berhasil | Berhasil |
+| TC-002 | Registrasi | Melakukan registrasi menggunakan data yang sama | Data akun yang sudah terdaftar | Sistem menolak registrasi dan menampilkan pesan bahwa akun sudah terdaftar | Registrasi ditolak karena data sudah terdaftar | Berhasil |
+| TC-003 | Login | Login menggunakan data yang benar | Username/email dan password benar | Pengguna berhasil masuk ke dashboard | Berhasil masuk ke dashboard | Berhasil |
+| TC-004 | Login | Login menggunakan data yang salah | Username/email atau password salah | Sistem menolak login | Login tidak berhasil | Berhasil |
+| TC-005 | Dompet | Menambahkan dompet baru | Informasi dompet | Dompet berhasil ditambahkan | Dompet berhasil ditambahkan | Berhasil |
+| TC-006 | Transaksi | Menambahkan transaksi | Data transaksi | Transaksi berhasil disimpan | Transaksi berhasil ditambahkan | Berhasil |
+| TC-007 | Transaksi | Menghapus transaksi | Transaksi yang dipilih | Transaksi berhasil dihapus | Transaksi berhasil dihapus | Berhasil |
+| TC-008 | Kategori | Menambahkan kategori baru | Nama kategori | Kategori berhasil ditambahkan | Kategori berhasil ditambahkan | Berhasil |
+| TC-009 | Budget | Menambahkan budget baru | Nama kategori dan nominal budget | Budget berhasil disimpan | Budget berhasil ditambahkan | Berhasil |
+| TC-010 | Budget | Melewati batas budget | Pengeluaran melebihi nominal budget | Sistem menampilkan notifikasi | Notifikasi berhasil muncul | Berhasil |
+| TC-011 | Notifikasi | Menandai notifikasi telah dibaca | Notifikasi yang belum dibaca | Status notifikasi berubah menjadi telah dibaca | Berhasil ditandai telah dibaca | Berhasil |
+| TC-012 | Profil | Memperbarui informasi profil | Informasi profil terbaru | Informasi profil berhasil diperbarui | Informasi profil berhasil diperbarui | Berhasil |
+| TC-013 | Export Transaksi | Mengekspor data transaksi | Data transaksi yang akan diekspor | File data transaksi berhasil diunduh | Export data transaksi berhasil | Berhasil |
+| TC-014 | E-Money Shop | Membuka halaman Shop | Mengakses menu Shop | Sistem menampilkan halaman E-Money Shop | E-Money Shop berhasil ditampilkan | Berhasil |
+| TC-015 | Favorit | Menambahkan dan menghapus produk favorit | Produk yang dipilih | Produk dapat ditambahkan dan dihapus dari daftar favorit | Berhasil menambahkan dan menghapus produk favorit | Berhasil |
+| TC-016 | Cart | Menambahkan produk ke keranjang | Produk yang dipilih | Produk berhasil ditambahkan ke keranjang | Produk berhasil ditambahkan ke cart | Berhasil |
 
 
 ### 7.2 Fitur yang Belum Diimplementasikan
